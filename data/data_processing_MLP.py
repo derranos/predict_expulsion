@@ -258,7 +258,7 @@ def build_mlp_dataset():
     )
     print(student_info.isna().sum())
     student_info.to_csv(
-        './data/processed_data/studentInfo_MLP.csv',
+        './data/processed_data/mlp/studentInfo_MLP.csv',
         index=False,
     )
 

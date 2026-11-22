@@ -12,7 +12,7 @@ from mlp.model.mlp import MLP, train_model
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / 'data' / 'processed_data'
+DATA_DIR = ROOT / 'data' / 'processed_data' / 'mlp'
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 EPOCHS = 80
 N_TRIALS = 40
@@ -32,7 +32,6 @@ def load_dataset(split):
     labels = pd.read_csv(DATA_DIR / f'y_{split}.csv').squeeze('columns')
     return TensorDataset(
         torch.tensor(features.to_numpy(), dtype=torch.float32),
-        # crossentropy ожидает целочисленные метки классов
         torch.tensor(labels.to_numpy(), dtype=torch.long),
     )
 

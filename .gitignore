@@ -1,5 +1,6 @@
 /data/raw_data/**
-/data/processed_data/**
+/data/processed_data/gru/**
+/data/processed_data/mlp/**
 /AGENTS.md
 __pycache__/
 /mlp/learning/mlp_best.pth
