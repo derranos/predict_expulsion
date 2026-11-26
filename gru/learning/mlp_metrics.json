@@ -1,0 +1,14 @@
+{
+  "best_params": {
+    "hidden_dim": 64,
+    "n_layers": 2,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "batch_size": 256
+  },
+  "best_validation_loss": 0.5957661586649278,
+  "test_loss": 0.6019238561133677,
+  "test_accuracy": 0.6859961501443695,
+  "test_roc_auc": 0.7446644902229309,
+  "test_recall_at_top_20": 0.34050564819795587
+}
