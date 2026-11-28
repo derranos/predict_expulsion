@@ -175,7 +175,7 @@ def main():
         model,
         test_loader,
     )
-    checkpoint_path = Path(__file__).with_name('mlp_best.pth')
+    checkpoint_path = Path(__file__).with_name('gru_best.pth')
     torch.save(
         {
             'model_state_dict': model.state_dict(),
@@ -189,7 +189,7 @@ def main():
         },
         checkpoint_path,
     )
-    metrics_path = Path(__file__).with_name('mlp_metrics.json')
+    metrics_path = Path(__file__).with_name('gru_metrics.json')
     with metrics_path.open('w', encoding='utf-8') as metrics_file:
         json.dump(
             {
