@@ -1,0 +1,10 @@
+{
+  "test_loss": 0.5458820931726306,
+  "test_accuracy": 0.7194037028131762,
+  "test_roc_auc": 0.7917961471103327,
+  "test_recall_at_top_20": 0.37493333333333334,
+  "best_validation_loss": 0.5408767093630398,
+  "batch_size": 256,
+  "epochs": 80,
+  "learning_rate": 0.001
+}
