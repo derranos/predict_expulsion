@@ -3,8 +3,14 @@ import numpy as np
 import pandas as pd
 
 
-def prepare_student_info():
+def prepare_student_info(keep_keys=False):
     student_info = pd.read_csv('./data/raw_data/studentInfo.csv')
+    if keep_keys:
+        student_info['key_code_module'] = student_info['code_module']
+        student_info['key_code_presentation'] = student_info[
+            'code_presentation'
+        ]
+        student_info['key_id_student'] = student_info['id_student']
 
     student_info['gender'] = student_info['gender'].apply(
         lambda x: int(x == 'M')
@@ -234,8 +240,8 @@ def prepare_activity_features():
     return grouped
 
 
-def build_mlp_dataset():
-    student_info = prepare_student_info()
+def build_mlp_dataset(save=True, keep_keys=False):
+    student_info = prepare_student_info(keep_keys=keep_keys)
     student_info = add_registration_data(student_info)
 
     assessments = prepare_assessments()
@@ -257,12 +263,14 @@ def build_mlp_dataset():
         dtype=int,
     )
     print(student_info.isna().sum())
-    student_info.to_csv(
-        './data/processed_data/mlp/studentInfo_MLP.csv',
-        index=False,
-    )
+    if save:
+        student_info.to_csv(
+            './data/processed_data/mlp/studentInfo_MLP.csv',
+            index=False,
+        )
 
     return student_info
 
 
-studentInfo = build_mlp_dataset()
+if __name__ == '__main__':
+    build_mlp_dataset()
